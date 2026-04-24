@@ -1,0 +1,171 @@
+#signaliq-overlay {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  max-width: 400px;
+  animation: siq-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes siq-slide-in {
+  from { transform: translateY(16px) scale(0.98); opacity: 0; }
+  to   { transform: translateY(0)     scale(1);    opacity: 1; }
+}
+
+/* ---------- Card shell ---------- */
+#signaliq-overlay .siq-card {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow:
+    0 4px 6px rgba(15, 23, 42, 0.05),
+    0 20px 40px rgba(15, 23, 42, 0.18);
+  position: relative;
+  color: #0f172a;
+}
+
+/* Top accent bar — gives the card a strong visual anchor */
+#signaliq-overlay .siq-card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+}
+
+/* ---------- Header band ---------- */
+#signaliq-overlay .siq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4f46e5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #eef2ff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  margin: 16px 20px 0;
+  border: 1px solid #c7d2fe;
+}
+#signaliq-overlay .siq-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  animation: siq-pulse 2s ease-in-out infinite;
+}
+@keyframes siq-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+  50%      { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.0); }
+}
+
+/* ---------- Close button ---------- */
+#signaliq-overlay .siq-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #64748b;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0;
+  transition: all 0.15s;
+}
+#signaliq-overlay .siq-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* ---------- Headline + cluster ---------- */
+#signaliq-overlay .siq-headline {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  margin: 12px 20px 6px;
+}
+#signaliq-overlay .siq-cluster {
+  font-size: 11px;
+  color: #6366f1;
+  font-weight: 600;
+  margin: 0 20px 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: inline-block;
+  background: #f5f3ff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-left: 20px;
+}
+
+/* ---------- "Why now" reasoning trace — strongest visual emphasis ---------- */
+#signaliq-overlay .siq-why {
+  font-size: 13px;
+  color: #1e293b;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #fbbf24;
+  border-left: 4px solid #f59e0b;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin: 0 20px 14px;
+  line-height: 1.55;
+}
+#signaliq-overlay .siq-why strong {
+  color: #78350f;
+  font-weight: 700;
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+/* ---------- Recommendations list ---------- */
+#signaliq-overlay .siq-items {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 12px 20px 16px;
+}
+#signaliq-overlay .siq-items::before {
+  content: 'Recommendations';
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+#signaliq-overlay .siq-items .siq-item {
+  font-size: 13px;
+  color: #0f172a;
+  padding: 9px 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  line-height: 1.4;
+  font-weight: 500;
+  transition: all 0.15s;
+  cursor: default;
+}
+#signaliq-overlay .siq-items .siq-item:last-child { margin-bottom: 0; }
+#signaliq-overlay .siq-items .siq-item:hover {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  transform: translateX(2px);
+}

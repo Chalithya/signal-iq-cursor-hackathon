@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+      width: 360px;
+      padding: 0;
+      margin: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc;
+      padding: 18px 20px 16px;
+      position: relative;
+      border-bottom: 3px solid #4f46e5;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -3px;
+      height: 3px;
+      background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header h1::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+    .header .sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 6px;
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      background: rgba(255,255,255,0.08);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .content { padding: 16px; }
+
+    /* ---------- Stat tiles ---------- */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+    }
+    .stat:nth-child(1)::before { background: #4f46e5; }
+    .stat:nth-child(2)::before { background: #ec4899; }
+    .stat .label {
+      font-size: 10px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .stat .value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    /* ---------- Section headers ---------- */
+    .section-title {
+      font-size: 11px;
+      color: #1e293b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: #4f46e5;
+    }
+    .section-title.pink::before { background: #ec4899; }
+    .section-title.amber::before { background: #f59e0b; }
+
+    /* ---------- Interests ---------- */
+    .interest-list { display: flex; flex-direction: column; gap: 6px; }
+    .interest {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      transition: all 0.15s;
+    }
+    .interest:hover {
+      border-color: #4f46e5;
+      box-shadow: 0 2px 4px rgba(79, 70, 229, 0.1);
+    }
+    .interest .name {
+      color: #1e293b;
+      flex: 1;
+      margin-right: 8px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .interest .count {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      min-width: 28px;
+      text-align: center;
+    }
+    .empty {
+      color: #64748b;
+      font-size: 12px;
+      text-align: center;
+      padding: 24px 12px;
+      background: white;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    /* ---------- Last session card ---------- */
+    .last-session {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #ec4899;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+    .last-session .site {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 13px;
+    }
+    .last-session .meta {
+      color: #64748b;
+      font-size: 11px;
+      margin-top: 3px;
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    }
+    .last-session .head {
+      color: #0f172a;
+      margin-top: 10px;
+      font-weight: 600;
+      line-height: 1.45;
+      padding: 8px 10px;
+      background: #fef3c7;
+      border: 1px solid #fbbf24;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .suggestions { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .sug {
+      display: block;
+      font-size: 12px;
+      color: #1e293b;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      line-height: 1.4;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .sug:hover {
+      background: #e0e7ff;
+      color: #4f46e5;
+      border-color: #a5b4fc;
+      transform: translateX(2px);
+    }
+
+    /* ---------- Reset button ---------- */
+    .reset {
+      margin-top: 18px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .reset:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Signal IQ</h1>
+    <div class="sub">ID: <span id="anonId">—</span></div>
+  </div>
+
+  <div class="content">
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="label">Sessions</div>
+        <div class="value" id="sessionCount">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Interests</div>
+        <div class="value" id="interestCount">0</div>
+      </div>
+    </div>
+
+    <div class="section-title">Top Interests</div>
+    <div id="interests" class="interest-list"></div>
+
+    <div class="section-title pink">Last Recommendation</div>
+    <div id="lastSession"></div>
+
+    <button class="reset" id="reset">Reset identity &amp; memory</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
